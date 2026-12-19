@@ -1,49 +1,83 @@
-# Motion Comic Studio Skill
+# Motion Comic Studio — Gemini Skill
 
-漫画PDFやページ画像から、**専用インストBGM・アニメ声優風AI音声・吹き出し輪郭にぴったり合う外側ネオン演出・コマ全体が欠けないカメラズーム・完全同期録画** を備えた単一HTMLアプリを自動生成するための AI エージェントスキルです。
+[English](#english) | [日本語](#日本語)
 
-> **対応環境**: 本スキルは **Gemini カスタムスキル** 向けに最適化されています（`music_gen` / `text_to_speech` / `image_gen` および Canvas を前提としています）。Claude Code やその他のエージェント環境で利用する場合は、音声・BGM 生成ツールを環境に合わせて読み替えてご利用ください。
+A Gemini Skill that transforms manga/comic PDFs or page images into a self-contained, single-file HTML **Motion Comic Studio**—complete with custom Lyria instrumental BGM, pre-embedded anime-style AI voices, outer-only neon speech-bubble highlights, panel-safe camera zoom, manual 8-handle adjustment, and synchronized video recording.
 
-<!-- デモ動画や GIF をリポジトリへ追加したら下のコメントを外して表示できます -->
-<!-- ![Motion Comic Studio Demo](./demo.gif) -->
+漫画PDFやページ画像から、Lyria専用BGM・アニメ声優風AI音声・外側ネオン吹き出し演出・コマ全体フィットズーム・手動枠調整・完全同期動画録画までブラウザだけで完結する **単一HTMLモーションコミック・スタジオ** を生成する Gemini スキルです。
 
-## 主な機能
+---
 
-- **精細な吹き出し輪郭抽出と外側ネオン演出**
-  - 黒枠線を壊さない連結成分ベースの輪郭抽出により、吹き出しの「しっぽ」やギザギザまで正確にトレース。
-  - `clip('evenodd')` により吹き出し内部の文字は一切覆わず、外側のみを多層ネオン＋白芯ハイライトで発光（`shadowBlur` 非依存のため動画録画時もネオンが消失しません）。
-- **コマ全体が欠けないカメラフレーミング＆ズーム**
-  - 吹き出し単体ではなく「所属コマ全体（`panel_box_2d`）」を余白付きで収める安全倍率を自動計算し、キャラクターの表情や図解の見切れを防ぎます。
-- **アニメ声優風AI音声＆話者切替用の同一ボイス内蔵**
-  - 全セリフおよびナレーター枠の音声を軽量 MP3 として HTML に事前埋め込み（APIキー不要で即再生・録画可能）。
-  - 主要キャラクター同士の話者入れ替え用ボイスも話者別マップで内蔵し、APIキー未設定のまま話者を切り替えても他シーンと同一の AI 声優ボイスを維持します。
-- **Lyria 専用インストBGM（イントロ・エンディング余韻・自動ダッキング付き）**
-  - セリフと干渉しないインストゥルメンタル BGM を生成し、聞き取りやすさと存在感を両立する初期バランス（BGM 50% × 自動ダッキング 55%）を採用。
-  - 読み上げ開始前のフェードイン・イントロ（初期 2.5 秒）と、最終セリフ終了後のフェードアウト余韻（初期 3.0 秒）を標準実装しています。
-- **ブラウザ完結の編集＆完全同期録画**
-  - 画面上部固定の通し再生バー、ドラッグ＆8方向ハンドルによる手動枠調整、33ms ハートビートによるフレーム落ち防止録画、録画完了時の中央ダウンロードモーダルを単一 HTML に収録。
-  - 大容量 PDF でチャット側の上限を超える場合は、Canvas 上で「PDF ドロップ即スタジオ起動」モードへ自動分岐します。
+## English
 
-## 導入方法（Gemini スキル）
+> **Requirements:** Built for Gemini Skills (beta). It relies on Gemini's `music_gen`, `text_to_speech`, `image_gen`, and Canvas. Other agents, such as Claude Code or Cursor, need equivalent tools swapped in.
 
-1. 本リポジトリの `SKILL.md` をダウンロードします。
-2. Gemini のスキル管理画面（Skills Manager）から `SKILL.md` をインポートするか、チャット上でスキル作成を依頼して内容を取り込みます。
-3. 漫画 PDF またはページ画像を添付し、以下のように指示します。
+### Key Features
 
-```text
-@motion-comic-studio この漫画をモーションコミックにして
-```
+- **Language & Reading Order Aware:** Detects the comic's language for voices, matches the studio UI to your language, and supports right-to-left, left-to-right, and vertical-scroll comics.
+- **Hybrid PDF Handling:** Light PDFs are parsed and embedded automatically (zero re-uploads); large PDFs launch a Canvas drop-to-launch studio powered by PDF.js.
+- **Custom Lyria Instrumental BGM:** Auto-generated instrumental BGM with balanced volume (50% base / 55% auto-ducking), pre-start intro (2.5s), and post-end fade-out tail (3.0s).
+- **Pre-Embedded AI Voices (No API Key Needed):** Character and narrator TTS voices are compressed to 48kbps mono MP3 and embedded as a speaker-keyed map (`EMBEDDED_VOICES[itemId][speaker]`), keeping voice consistency even when swapping main characters.
+- **Outer-Only Neon Highlights:** Multi-layer translucent neon strokes clipped strictly *outside* speech bubbles (`evenodd`) so text stays crisp and recording-safe.
+- **Panel-Safe Camera Framing:** Zooms to the enclosing panel (`panel_box_2d`) rather than the bubble center, preventing cropped faces or artwork.
+- **Interactive Editing & Synced Recording:** Drag-and-resize 8-handle bubble editor, sticky top playback controls, and `MediaRecorder` video export with a centered download modal.
 
-## ファイル構成
+### Included Files
 
-```text
-motion-comic-studio/
-├── README.md   # 本ドキュメント
-├── SKILL.md    # スキル本体（インポート用）
-├── LICENSE     # MIT ライセンス
-└── .gitignore
-```
+| File | Description |
+| :--- | :--- |
+| `SKILL.md` | Gemini Skill definition (Japanese — original full version) |
+| `SKILL.en.md` | Gemini Skill definition (English version) |
+| `README.md` | Bilingual documentation (English / Japanese) |
+| `LICENSE` | MIT License |
 
-## ライセンス
+### How to Install / Use
 
-[MIT License](./LICENSE)
+1. **Import into Gemini Skills:**
+   - Open your Gemini Skills settings and import `SKILL.md` (for Japanese) or `SKILL.en.md` (for English). Import only one: both use the same skill name.
+2. **Invoke in Chat:**
+   - Attach a manga/comic PDF or page images and run:
+     ```text
+     @motion-comic-studio Turn this manga PDF into a motion comic studio with voice acting and BGM.
+     ```
+
+---
+
+## 日本語
+
+> **対応環境**: Gemini スキル向けのベータ版です。`music_gen` / `text_to_speech` / `image_gen` と Canvas を前提としています。Claude Code や Cursor などで使う場合は、同等のツールへの読み替えが必要です。
+
+### 主な機能
+
+- **言語・読み順の自動判定**: 漫画の言語に合わせて音声を選び、画面は依頼した言語で表示します。右→左、左→右、縦スクロールに対応します。
+- **ハイブリッドPDF対応**: 軽いPDFは全ページ解析・画像＆音声埋め込みまで全自動。大容量PDFも再アップロード不要で、その場に「PDFドロップ即スタジオ起動」のCanvas完結型スタジオを立ち上げます。
+- **Lyria専用インストBGM**: 作品に合ったインストゥルメンタルBGMを生成し、最適音量（初期50%・自動ダッキング55%）・開始前イントロ（2.5秒）・終了後フェードアウト余韻（3.0秒）付きで組み込みます。
+- **アニメ声優風AI音声の事前埋め込み（APIキー不要）**: 全キャラ＆ナレーターのTTSを48kbps mono MP3で内蔵。話者別マップ構造（`EMBEDDED_VOICES[itemId][speaker]`）により、主要キャラ間の話者切替時も他シーンと同一のAI声優ボイスを維持します。
+- **枠内クリアな外側ネオン輪郭演出**: `evenodd` クリップ＋多層半透明ストロークにより、文字を邪魔せず録画時も消えないネオン発光を実現します。
+- **コマ全体が欠けないカメラフレーミング**: 吹き出し単体ではなく所属コマ全体（`panel_box_2d`）にフィットするよう安全倍率でズーム・パンします。
+- **手動微調整＆完全同期録画**: 8方向リサイズハンドルによる枠調整、上部固定の通し再生バー、録画完了時の中央ダウンロードポップアップを備えています。
+
+### 同梱ファイル
+
+| ファイル | 説明 |
+| :--- | :--- |
+| `SKILL.md` | Gemini スキル本体（日本語・オリジナル版） |
+| `SKILL.en.md` | Gemini スキル本体（英語版） |
+| `README.md` | 日英バイリンガル説明書 |
+| `LICENSE` | MIT ライセンス |
+
+### 導入・使い方
+
+1. **Gemini スキルへインポート**
+   - Gemini のスキル設定画面から `SKILL.md`（日本語版）または `SKILL.en.md`（英語版）を読み込みます。スキル名が同じなので、どちらか一方だけにしてください。
+2. **チャットで呼び出し**
+   - 漫画PDFまたはページ画像を添付して、以下のように指示します：
+     ```text
+     @motion-comic-studio この漫画PDFをモーションコミックスタジオにして動画化したい
+     ```
+
+---
+
+## License
+
+MIT License — see [LICENSE](./LICENSE) for details.
