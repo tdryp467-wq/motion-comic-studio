@@ -10,7 +10,7 @@ A Gemini Skill that transforms manga/comic PDFs or page images into a self-conta
 
 ## English
 
-> **Requirements:** Built for Gemini Skills (beta). It relies on Gemini's `music_gen`, `text_to_speech`, `image_gen`, and Canvas. Other agents, such as Claude Code or Cursor, need equivalent tools swapped in. **Run it in Gemini's task mode.**
+> **Requirements:** Built for Gemini Skills (beta). It relies on Gemini's `music_gen`, `text_to_speech`, `image_gen`, and Canvas. Other agents, such as Claude Code or Cursor, need equivalent tools swapped in. **Run it in Gemini's task mode.** Tested with Japanese comics only; `SKILL.en.md` and English comics are not yet tested.
 
 ### Key Features
 
@@ -45,7 +45,7 @@ A Gemini Skill that transforms manga/comic PDFs or page images into a self-conta
 
 ## 日本語
 
-> **対応環境**: Gemini スキル向けのベータ版です。`music_gen` / `text_to_speech` / `image_gen` と Canvas を前提としています。Claude Code や Cursor などで使う場合は、同等のツールへの読み替えが必要です。**Geminiのタスクモードで使ってください。**
+> **対応環境**: Gemini スキル向けのベータ版です。`music_gen` / `text_to_speech` / `image_gen` と Canvas を前提としています。Claude Code や Cursor などで使う場合は、同等のツールへの読み替えが必要です。**Geminiのタスクモードで使ってください。** 動作確認は日本語の漫画のみで、英語版（`SKILL.en.md`）と英語の漫画は未検証です。
 
 ### 主な機能
 
